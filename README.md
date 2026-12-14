@@ -1,32 +1,61 @@
-# Vi-REW ｜ 影片倒轉與來回循環
+# Vi-REW ｜ 影片倒轉與正反串接
 
-把一段動作倒著播，或讓它正放一次、再沿原路倒回去。適合短片特效、動態桌布和循環背景。
+![Vi-REW 影片倒轉與正反串接](docs/vi-banner.svg)
 
-| 想做的效果 | Windows 版本 |
+想讓動態背景播到片尾，順著原來的動作回到第一幀？Vi-REW 可以直接倒轉影片，也能**把倒轉後的片段接在原片後面**，不用另外安裝影音剪輯軟體。
+
+## 選擇版本
+
+| Windows 下載 | 適合怎麼用 |
 | --- | --- |
-| 整段倒放，或把原片接上倒放片段 | [Vi-REW.exe 標準版](https://drive.google.com/file/d/1XHepGLBagBd83jGxiEf0-jvElWcpCOm-/view?usp=drive_link) |
-| 逐幀預覽，挑出一小段再倒放 | [Vi-REW Pro.exe](https://drive.google.com/file/d/1k_4-fNjlU_9wKxdwr6xGweKdLddPHQru/view?usp=drive_link) |
+| **[Vi-REW 標準版 ↗](https://drive.google.com/file/d/1XHepGLBagBd83jGxiEf0-jvElWcpCOm-/view?usp=drive_link)** | 拖入整支影片，直接倒放或串接原片。 |
+| **[Vi-REW Pro ↗](https://drive.google.com/file/d/1k_4-fNjlU_9wKxdwr6xGweKdLddPHQru/view?usp=drive_link)** | 先預覽畫面，按幀設定起點和終點，只處理想要的片段。 |
 
-兩個 Google Drive 下載連結目前都需要存取權。也可以從下方原始碼啟動。
+兩版 EXE 均存放在 Google Drive，目前需要存取權。Windows 開啟時可能顯示安全提示，請先確認來源。
 
- [作者與其他工具](https://linktr.ee/tori.kira)
+## 同一支短片，兩種播放方式
 
-## 做一段來回播放的短片
+假設鏡頭從遠景慢慢推到近景，最後停在一朵花上。
 
-1. 將影片拖入視窗。若只想保留中間一段，請用 Pro 版拖動預覽滑桿，分別設定起點與終點。
-2. 勾選 **Boomerang**，輸出「正放 → 倒放」。只需要倒放時，保持未勾選。
-3. 開始輸出。結果會放在原片旁，例如 `wave_boomerang.mp4` 或 `wave_REW.mp4`。重做之前請先保留想留下的同名結果。
+| 選項 | 播放效果 | 輸出檔名 |
+| --- | --- | --- |
+| 只倒轉 | 從花朵近景退回遠景 | `flower_REW.mp4` |
+| 勾選 Boomerang | 遠景 → 花朵近景 → 遠景，適合反覆播放 | `flower_boomerang.mp4` |
 
-建議先用 30 秒內的短片。標準版會嘗試選用硬體編碼器，實際可用性取決於顯示卡和驅動程式。Pro 版使用 CPU 的 libx264。片尾精度很重要時，請先預覽輸出，標準版對長於 0.1 秒的影片會先略去末尾 0.05 秒。
+拖入影片或按選檔按鈕，決定是否串接原片，再開始輸出。使用 Pro 版時，可以先把開頭晃動、片尾停頓的部分排除。成品會放在原片旁。
 
-## 從原始碼啟動
+> [!TIP]
+> 建議使用 **30 秒以內**的短片。較長的影片交給專業剪輯軟體處理，通常更有效率。
 
-在獨立 Python 環境中安裝相依套件。兩個入口都使用 MoviePy 1.x 的 `moviepy.editor`，安裝時指定相容版本。
+## GPU 加速與相容性
 
-```sh
+標準版會偵測硬體編碼器。作者尚未在 AMD 和 Intel 顯示卡上實測，若遇到閃退，歡迎附上顯示卡型號與錯誤訊息回報。Pro 版的原始碼採用 CPU 編碼，影片預覽需要 OpenCV。
+
+<details>
+<summary><strong>用 Python 執行 · 標準版與 Pro 版</strong></summary>
+
+原專案建議 Python 3.8 以上。請在獨立虛擬環境中安裝套件。兩版都使用 MoviePy 1.x 的 `moviepy.editor` 介面。
+
+```bash
 python -m pip install -r requirements.txt "moviepy==1.0.3"
 ```
 
-標準版執行 `python Vi-REW.py`，Pro 版執行 `python Vi-REW-Pro.py`。
+| 版本 | 啟動指令 |
+| --- | --- |
+| 標準版 | `python Vi-REW.py` |
+| Pro 版 | `python Vi-REW-Pro.py` |
 
-需要先找出適合接續的畫面？用 [Vi-Las](https://github.com/baphont/Vi-Las) 一次挑選多張尾幀。
+若需手動安裝套件，請依序執行下列指令。
+
+```bash
+python -m pip install "PySide6>=6.5.0" "moviepy==1.0.3" "imageio-ffmpeg>=0.4.7"
+python -m pip install "proglog>=0.1.10" "opencv-python>=4.7.0" "numpy>=1.21.0"
+```
+
+若出現 FFmpeg 錯誤，請檢查目前環境是否提供所選的影片編碼器。
+
+</details>
+
+---
+
+[**Tori Kira** · 作者與其他工具 ↗](https://linktr.ee/tori.kira)
