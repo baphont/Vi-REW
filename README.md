@@ -1,57 +1,32 @@
-簡單的小工具，不需要另外下載影音剪輯軟體即可直接倒轉影片  
-合併功能：可直接把倒轉後的片段串接起來  
-應用場合：製作首尾幀不間斷的動態背景等等  
-可直接使用 python 執行，也可下載 [exe](https://drive.google.com/file/d/1XHepGLBagBd83jGxiEf0-jvElWcpCOm-/view?usp=drive_link) 檔案  
-exe 檔案可能會有系統警告跳出  
+# Vi-REW ｜ 影片倒轉與來回循環
 
-不建議使用超過30秒的影片，一般動態背景也不會到那麼長，如需倒轉長片的話還是建議使用剪輯軟體效率更好  
-目前有GPU加速，但本身沒有AMD跟INTEL卡可以測試，如果崩潰請告知  
+把一段動作倒著播，或讓它正放一次、再沿原路倒回去。適合短片特效、動態桌布和循環背景。
 
+| 想做的效果 | Windows 版本 |
+| --- | --- |
+| 整段倒放，或把原片接上倒放片段 | [Vi-REW.exe 標準版](https://drive.google.com/file/d/1XHepGLBagBd83jGxiEf0-jvElWcpCOm-/view?usp=drive_link) |
+| 逐幀預覽，挑出一小段再倒放 | [Vi-REW Pro.exe](https://drive.google.com/file/d/1k_4-fNjlU_9wKxdwr6xGweKdLddPHQru/view?usp=drive_link) |
 
-新增 PRO 版本：  
-可以選擇幀數調整所需要的部分 [exe](https://drive.google.com/file/d/1k_4-fNjlU_9wKxdwr6xGweKdLddPHQru/view?usp=drive_link)
+兩個 Google Drive 下載連結目前都需要存取權。也可以從下方原始碼啟動。
 
----
+ [作者與其他工具](https://linktr.ee/tori.kira)
 
-## 安裝說明
+## 做一段來回播放的短片
 
-### Python 環境安裝
+1. 將影片拖入視窗。若只想保留中間一段，請用 Pro 版拖動預覽滑桿，分別設定起點與終點。
+2. 勾選 **Boomerang**，輸出「正放 → 倒放」。只需要倒放時，保持未勾選。
+3. 開始輸出。結果會放在原片旁，例如 `wave_boomerang.mp4` 或 `wave_REW.mp4`。重做之前請先保留想留下的同名結果。
 
-如果您想從原始碼執行，請先安裝 Python 3.8+ 然後安裝所需套件：
+建議先用 30 秒內的短片。標準版會嘗試選用硬體編碼器，實際可用性取決於顯示卡和驅動程式。Pro 版使用 CPU 的 libx264。片尾精度很重要時，請先預覽輸出，標準版對長於 0.1 秒的影片會先略去末尾 0.05 秒。
 
-```bash
-pip install -r requirements.txt
+## 從原始碼啟動
+
+在獨立 Python 環境中安裝相依套件。兩個入口都使用 MoviePy 1.x 的 `moviepy.editor`，安裝時指定相容版本。
+
+```sh
+python -m pip install -r requirements.txt "moviepy==1.0.3"
 ```
 
-### 手動安裝套件
+標準版執行 `python Vi-REW.py`，Pro 版執行 `python Vi-REW-Pro.py`。
 
-如果 requirements.txt 無法正常安裝，可以手動安裝：
-
-```bash
-pip install PySide6>=6.5.0
-pip install moviepy>=1.0.3
-pip install imageio-ffmpeg>=0.4.7
-pip install proglog>=0.1.10
-pip install opencv-python>=4.7.0
-pip install numpy>=1.21.0
-```
-
-### 執行程式
-
-安裝完成後，可以執行以下命令啟動程式：
-
-**標準版：**
-```bash
-python Vi-REW.py
-```
-
-**Pro 版本：**
-```bash
-python Vi-REW-Pro.py
-```
-
-### 注意事項
-
-- 建議使用虛擬環境 (venv) 來避免套件衝突
-- Pro 版本需要額外安裝 OpenCV 來支援影片預覽功能
-- 如果遇到 FFmpeg 相關錯誤，請確保系統已安裝相關編碼器
+需要先找出適合接續的畫面？用 [Vi-Las](https://github.com/baphont/Vi-Las) 一次挑選多張尾幀。
