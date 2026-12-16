@@ -187,7 +187,9 @@ class VideoReverseWorker(QObject):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowIcon(QApplication.style().standardIcon(QStyle.StandardPixmap.SP_MediaPlay))
+        from pathlib import Path
+        from PySide6.QtGui import QIcon as BrandIcon
+        self.setWindowIcon(BrandIcon(str(Path(__file__).resolve().parent / "docs" / "jc-display.png")))
         self.setWindowTitle("Vi-REW 1.0 (Fix Edition)")
         self.setGeometry(100, 100, 600, 480)
         self.setAcceptDrops(True)
@@ -221,7 +223,7 @@ class MainWindow(QMainWindow):
         top_bar_label = QLabel()
         top_bar_label.setTextFormat(Qt.TextFormat.RichText)
         top_bar_label.setOpenExternalLinks(True)
-        top_bar_label.setText('<a href="https://linktr.ee/tori.kira" style="color: #4CAF50; text-decoration: none; font-weight:bold;">https://linktr.ee/tori.kira</a>')
+        top_bar_label.setText('<a href="https://link.jc-factory.net/" style="color: #4CAF50; text-decoration: none; font-weight:bold;">https://link.jc-factory.net/</a>')
         top_bar_label.setAlignment(Qt.AlignmentFlag.AlignRight)
         main_layout.addWidget(top_bar_label)
 

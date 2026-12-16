@@ -58,4 +58,4 @@ python -m pip install "proglog>=0.1.10" "opencv-python>=4.7.0" "numpy>=1.21.0"
 
 ---
 
-[**Tori Kira** · 作者與其他工具 ↗](https://linktr.ee/tori.kira)
+[**Tori Kira** · 作者與其他工具 ↗](https://link.jc-factory.net/)
