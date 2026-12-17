@@ -197,6 +197,8 @@ class MainWindow(QMainWindow):
         self.worker = None
         self.current_file_path = None
         self.setup_ui()
+        from jc_theme import install
+        install(self,"Vi-REW")
 
     def setup_ui(self):
         self.setStyleSheet(f"""
@@ -220,17 +222,6 @@ class MainWindow(QMainWindow):
         main_layout.setContentsMargins(30, 30, 30, 30)
         main_layout.setSpacing(15)
 
-        top_bar_label = QLabel()
-        from base64 import b64encode
-        badge = b64encode((Path(__file__).resolve().parent / "docs" / "jc-display.png").read_bytes()).decode("ascii")
-        top_bar_label.setTextFormat(Qt.TextFormat.RichText)
-        top_bar_label.setOpenExternalLinks(True)
-        top_bar_label.setText(
-            f'<a href="https://link.jc-factory.net/" style="color:#FFB586;text-decoration:none">'
-            f'<img src="data:image/png;base64,{badge}" width="26" height="26" valign="middle"/>　JC.WORK ↗</a>')
-        top_bar_label.setMinimumHeight(34)
-        top_bar_label.setAlignment(Qt.AlignmentFlag.AlignRight)
-        main_layout.addWidget(top_bar_label)
 
         self.info_panel = QFrame()
         self.info_panel.setStyleSheet("background-color: #252526; border: 1px solid #3E3E42; border-radius: 8px;")

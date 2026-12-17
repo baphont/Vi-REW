@@ -182,6 +182,8 @@ class MainWindow(QMainWindow):
         self.play_timer.timeout.connect(self.next_frame_slot)
         
         self.setup_ui()
+        from jc_theme import install
+        install(self,"Vi-REW Pro")
 
     def setup_ui(self):
         self.setStyleSheet(f"""
@@ -211,17 +213,6 @@ class MainWindow(QMainWindow):
         layout.setSpacing(10)
 
         # 0. 連結
-        top_bar_label = QLabel()
-        from base64 import b64encode
-        badge = b64encode((Path(__file__).resolve().parent / "docs" / "jc-display.png").read_bytes()).decode("ascii")
-        top_bar_label.setTextFormat(Qt.TextFormat.RichText)
-        top_bar_label.setOpenExternalLinks(True)
-        top_bar_label.setText(
-            f'<a href="https://link.jc-factory.net/" style="color:#FFB586;text-decoration:none">'
-            f'<img src="data:image/png;base64,{badge}" width="26" height="26" valign="middle"/>　JC.WORK ↗</a>')
-        top_bar_label.setMinimumHeight(34)
-        top_bar_label.setAlignment(Qt.AlignmentFlag.AlignRight)
-        layout.addWidget(top_bar_label)
 
         # 1. 預覽視窗
         self.preview_label = QLabel("請拖曳影片至此載入")

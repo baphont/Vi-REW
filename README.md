@@ -6,14 +6,23 @@
 
 想讓動態背景播到片尾，順著原來的動作回到第一幀？Vi-REW 可以直接倒轉影片，也能**把倒轉後的片段接在原片後面**，不用另外安裝影音剪輯軟體。
 
+## 無標題列介面
+
+拖曳頂端空白處移動視窗，雙擊可最大化或還原。右鍵開啟視窗選單，按右上角 × 關閉。左下角可切換配色。
+
+| 深色 · 原配色 | 淺色 · 焙茶 |
+| --- | --- |
+| ![Vi-REW dark](docs/preview-dark.png) | ![Vi-REW light](docs/preview-light.png) |
+| ![Vi-REW Pro dark](docs/vi-rew-pro-dark.png) | ![Vi-REW Pro light](docs/vi-rew-pro-light.png) |
+
 ## 選擇版本
 
-| Windows 舊版下載 | 適合怎麼用 |
+| 啟動檔 | 適合怎麼用 |
 | --- | --- |
-| **[Vi-REW 標準版 ↗](https://drive.google.com/file/d/1XHepGLBagBd83jGxiEf0-jvElWcpCOm-/view?usp=drive_link)** | 拖入整支影片，直接倒放或串接原片。 |
-| **[Vi-REW Pro ↗](https://drive.google.com/file/d/1k_4-fNjlU_9wKxdwr6xGweKdLddPHQru/view?usp=drive_link)** | 先預覽畫面，按幀設定起點和終點，只處理想要的片段。 |
+| [Vi-REW.py](Vi-REW.py) | 拖入整支影片，直接倒放或串接原片。 |
+| [Vi-REW-Pro.py](Vi-REW-Pro.py) | 先預覽畫面，按幀設定起點和終點，只處理想要的片段。 |
 
-目前的 JC.WORK 介面請使用原始碼。舊版 EXE 存放在 Google Drive，目前需要存取權。Windows 開啟時可能顯示安全提示，請先確認來源。
+[下載 Vi-REW 原始碼](https://github.com/baphont/Vi-REW/archive/refs/heads/main.zip)
 
 ## 同一支短片，兩種播放方式
 
