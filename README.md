@@ -1,4 +1,6 @@
-# Vi-REW ｜ 影片倒轉與正反串接
+# Vi-REW｜JC.WORK
+
+影片倒轉與正反串接
 
 ![Vi-REW 影片倒轉與正反串接](docs/vi-banner.svg)
 
@@ -6,12 +8,12 @@
 
 ## 選擇版本
 
-| Windows 下載 | 適合怎麼用 |
+| Windows 舊版下載 | 適合怎麼用 |
 | --- | --- |
 | **[Vi-REW 標準版 ↗](https://drive.google.com/file/d/1XHepGLBagBd83jGxiEf0-jvElWcpCOm-/view?usp=drive_link)** | 拖入整支影片，直接倒放或串接原片。 |
 | **[Vi-REW Pro ↗](https://drive.google.com/file/d/1k_4-fNjlU_9wKxdwr6xGweKdLddPHQru/view?usp=drive_link)** | 先預覽畫面，按幀設定起點和終點，只處理想要的片段。 |
 
-兩版 EXE 均存放在 Google Drive，目前需要存取權。Windows 開啟時可能顯示安全提示，請先確認來源。
+目前的 JC.WORK 介面請使用原始碼。舊版 EXE 存放在 Google Drive，目前需要存取權。Windows 開啟時可能顯示安全提示，請先確認來源。
 
 ## 同一支短片，兩種播放方式
 

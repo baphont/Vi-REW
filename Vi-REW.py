@@ -1,3 +1,4 @@
+from pathlib import Path
 import sys
 import os
 import subprocess
@@ -187,10 +188,9 @@ class VideoReverseWorker(QObject):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        from pathlib import Path
         from PySide6.QtGui import QIcon as BrandIcon
         self.setWindowIcon(BrandIcon(str(Path(__file__).resolve().parent / "docs" / "jc-display.png")))
-        self.setWindowTitle("Vi-REW 1.0 (Fix Edition)")
+        self.setWindowTitle("Vi-REW｜JC.WORK")
         self.setGeometry(100, 100, 600, 480)
         self.setAcceptDrops(True)
         self.thread = None
@@ -221,9 +221,14 @@ class MainWindow(QMainWindow):
         main_layout.setSpacing(15)
 
         top_bar_label = QLabel()
+        from base64 import b64encode
+        badge = b64encode((Path(__file__).resolve().parent / "docs" / "jc-display.png").read_bytes()).decode("ascii")
         top_bar_label.setTextFormat(Qt.TextFormat.RichText)
         top_bar_label.setOpenExternalLinks(True)
-        top_bar_label.setText('<a href="https://link.jc-factory.net/" style="color: #4CAF50; text-decoration: none; font-weight:bold;">https://link.jc-factory.net/</a>')
+        top_bar_label.setText(
+            f'<a href="https://link.jc-factory.net/" style="color:#FFB586;text-decoration:none">'
+            f'<img src="data:image/png;base64,{badge}" width="26" height="26" valign="middle"/>　JC.WORK ↗</a>')
+        top_bar_label.setMinimumHeight(34)
         top_bar_label.setAlignment(Qt.AlignmentFlag.AlignRight)
         main_layout.addWidget(top_bar_label)
 
