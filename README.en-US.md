@@ -10,6 +10,12 @@ The app follows your system display language. It supports Traditional Chinese (T
 
 [Download the source code](https://github.com/baphont/Vi-REW/archive/refs/heads/main.zip)
 
+> [!NOTE]
+> **The EXE takes longer to start the first time.** On first launch and after each update, the app extracts the required components to `%LOCALAPPDATA%\JC.WORK\Runtime`. Later launches reuse those local files without extracting them again.
+> The first launch can take over ten seconds while the video components are extracted.
+>
+> The single-file Windows x64 EXE runs without a separate installation of Python or FreeCAD. Only follow the Python and dependency setup instructions below if you run from source.
+
 ## Window controls
 
 Drag the empty space at the top to move the window. Double-click there to maximize or restore it, or right-click for the window menu. Use × to close the app and the buttons at the bottom left to change themes.
@@ -63,3 +69,10 @@ python -m pip install "proglog>=0.1.10" "opencv-python>=4.7.0" "numpy>=1.21.0"
 If FFmpeg reports an error, check whether the current environment provides the selected encoder.
 
 [Tori Kira · More tools](https://link.jc-factory.net/)
+
+To build a Windows x64 EXE, install the dependencies above and run
+
+```powershell
+python -m pip install "pyinstaller>=6,<7" Pillow
+python build.py
+```

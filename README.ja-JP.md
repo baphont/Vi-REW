@@ -12,6 +12,12 @@
 
 [ソースコードをダウンロード](https://github.com/baphont/Vi-REW/archive/refs/heads/main.zip)
 
+> [!NOTE]
+> **EXE 版は初回の起動に少し時間がかかります。** 初回と更新後の最初の起動時に、必要なファイルを `%LOCALAPPDATA%\JC.WORK\Runtime` に展開します。次回からは展開済みのファイルをそのまま使うため、毎回展開する必要はありません。
+> 動画処理用のファイルを展開するため、初回の起動に 10 秒以上かかる場合があります。
+>
+> Windows x64 版は EXE ファイル 1 つで起動でき、Python や FreeCAD を別途インストールする必要はありません。ソースコードから実行する場合のみ、以下の手順で Python と依存パッケージを用意してください。
+
 ## ウィンドウの操作
 
 上部の余白をドラッグして移動、ダブルクリックで最大化・元のサイズに戻す、右クリックでメニューを表示できます。右上の × で閉じます。配色は左下で切り替えられます。
@@ -65,3 +71,10 @@ python -m pip install "proglog>=0.1.10" "opencv-python>=4.7.0" "numpy>=1.21.0"
 FFmpeg でエラーが出る場合は、選択したエンコーダーを現在の環境で利用できるか確認してください。
 
 [Tori Kira · その他のツール](https://link.jc-factory.net/)
+
+Windows x64 で EXE を作成するには、上記の依存パッケージをインストールしてから実行します。
+
+```powershell
+python -m pip install "pyinstaller>=6,<7" Pillow
+python build.py
+```

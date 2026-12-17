@@ -10,6 +10,12 @@
 
 Vi-REW 可以倒放整支影片，也能把倒放的片段接在原片後面，讓畫面沿著原來的動作回到第一幀。
 
+> [!NOTE]
+> **EXE 版首次執行會比較緩慢。** 第一次開啟或更新版本後首次啟動時，程式會將必要元件解壓到 `%LOCALAPPDATA%\JC.WORK\Runtime`。之後會直接使用本機已解壓的元件，不必每次重新解壓。
+> 倒放版包含影音編碼元件，第一次開啟可能需要十多秒。
+>
+> Windows x64 單檔 EXE 可直接執行，無需另裝 Python 或 FreeCAD。從原始碼執行時，才需要依下方說明安裝 Python 和相依套件。
+
 ## 無標題列介面
 
 拖曳頂端空白處移動視窗，雙擊可最大化或還原。右鍵開啟視窗選單，按右上角 × 關閉。左下角可切換配色。
@@ -74,3 +80,10 @@ python -m pip install "proglog>=0.1.10" "opencv-python>=4.7.0" "numpy>=1.21.0"
 ---
 
 [**Tori Kira** · 作者與其他工具 ↗](https://link.jc-factory.net/)
+
+在 Windows x64 從原始碼打包，先安裝上述相依套件，再執行
+
+```powershell
+python -m pip install "pyinstaller>=6,<7" Pillow
+python build.py
+```
