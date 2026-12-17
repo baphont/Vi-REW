@@ -1,3 +1,4 @@
+from jc_i18n import msg as ui_text, tr
 from pathlib import Path
 import sys
 import os
@@ -63,7 +64,7 @@ class VideoReverseWorker(QObject):
         temp_audio_name = "temp-audio.m4a"
 
         try:
-            self.progress_msg.emit("初始化處理引擎...")
+            self.progress_msg.emit(ui_text('初始化處理引擎...'))
             self.progress_val.emit(0)
 
             # 1. 確保 FFmpeg 路徑正確
@@ -79,9 +80,9 @@ class VideoReverseWorker(QObject):
             target_preset = "ultrafast" # 速度優先
             target_params = ['-crf', '18', '-pix_fmt', 'yuv420p']
 
-            self.progress_msg.emit("讀取原始影片...")
+            self.progress_msg.emit(ui_text('讀取原始影片...'))
             if not os.path.exists(self.file_path):
-                raise FileNotFoundError(f"找不到檔案: {self.file_path}")
+                raise FileNotFoundError(ui_text('找不到檔案: {}').format(f'{self.file_path}'))
 
             original_clip = VideoFileClip(self.file_path)
             
@@ -96,13 +97,13 @@ class VideoReverseWorker(QObject):
             if s_time < 0: s_time = 0
             
             if s_time > 0 or e_time < original_clip.duration:
-                self.progress_msg.emit(f"執行裁切: {s_time:.2f}s - {e_time:.2f}s")
+                self.progress_msg.emit(ui_text('執行裁切: {}s - {}s').format(f'{s_time:.2f}', f'{e_time:.2f}'))
                 # 使用 subclip 安全裁切
                 trimmed_clip = original_clip.subclip(s_time, e_time)
             else:
                 trimmed_clip = original_clip
 
-            self.progress_msg.emit("計算倒轉特效...")
+            self.progress_msg.emit(ui_text('計算倒轉特效...'))
             reversed_clip = trimmed_clip.fx(vfx.time_mirror)
 
             base_name = os.path.splitext(self.file_path)[0]
@@ -118,13 +119,13 @@ class VideoReverseWorker(QObject):
                 )
 
             if self.is_boomerang:
-                self.progress_msg.emit("生成暫存檔 (Boomerang)...")
+                self.progress_msg.emit(ui_text('生成暫存檔 (Boomerang)...'))
                 temp_reversed_path = base_name + "_temp_rev.mp4"
                 write_clip(reversed_clip, temp_reversed_path)
                 
                 # 重新讀取暫存檔 (避免記憶體錯誤)
                 rev_clip_disk = VideoFileClip(temp_reversed_path)
-                self.progress_msg.emit("合併 正向+倒轉...")
+                self.progress_msg.emit(ui_text('合併 正向+倒轉...'))
                 final_clip = concatenate_videoclips([trimmed_clip, rev_clip_disk])
                 
                 output_path = base_name + "_boomerang.mp4"
@@ -132,7 +133,7 @@ class VideoReverseWorker(QObject):
                 rev_clip_disk.close()
             else:
                 output_path = base_name + "_REW.mp4"
-                self.progress_msg.emit("輸出倒轉影片...")
+                self.progress_msg.emit(ui_text('輸出倒轉影片...'))
                 write_clip(reversed_clip, output_path)
 
             # 資源清理
@@ -152,7 +153,7 @@ class VideoReverseWorker(QObject):
             # 印出完整錯誤堆疊，方便除錯
             import traceback
             traceback.print_exc()
-            self.error.emit(f"錯誤: {str(e)}")
+            self.error.emit(ui_text('錯誤: {}').format(f'{str(e)}'))
         finally:
             try:
                 if original_clip: original_clip.close()
@@ -215,7 +216,7 @@ class MainWindow(QMainWindow):
         # 0. 連結
 
         # 1. 預覽視窗
-        self.preview_label = QLabel("請拖曳影片至此載入")
+        self.preview_label = QLabel(ui_text('請拖曳影片至此載入'))
         self.preview_label.setAlignment(Qt.AlignCenter)
         self.preview_label.setStyleSheet("background-color: #000; border: 1px solid #333; color: #666; font-size: 18px;")
         self.preview_label.setMinimumHeight(360)
@@ -231,7 +232,7 @@ class MainWindow(QMainWindow):
         info_layout = QHBoxLayout()
         self.time_label = QLabel("00:00:00")
         self.time_label.setObjectName("TimeCode")
-        self.frame_label = QLabel("Frame: 0 / 0")
+        self.frame_label = QLabel(tr('幀','Frame','フレーム') + ': 0 / 0')
         self.frame_label.setObjectName("TimeCode")
         info_layout.addWidget(self.time_label)
         info_layout.addStretch()
@@ -250,7 +251,7 @@ class MainWindow(QMainWindow):
         self.play_btn = QPushButton()
         self.play_btn.setObjectName("PlayBtn")
         self.play_btn.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_MediaPlay))
-        self.play_btn.setToolTip("播放/暫停 (Space)")
+        self.play_btn.setToolTip(ui_text('播放/暫停 (Space)'))
         self.play_btn.clicked.connect(self.toggle_playback)
         self.play_btn.setEnabled(False)
         
@@ -262,10 +263,10 @@ class MainWindow(QMainWindow):
         self.btn_next = QPushButton(">")
         self.btn_next.clicked.connect(lambda: self.step_frame(1))
 
-        self.btn_set_in = QPushButton("[ 設定起點")
+        self.btn_set_in = QPushButton(ui_text('[ 設定起點'))
         self.btn_set_in.setObjectName("TrimBtn")
         self.btn_set_in.clicked.connect(self.set_in_point)
-        self.btn_set_out = QPushButton("設定終點 ]")
+        self.btn_set_out = QPushButton(ui_text('設定終點 ]'))
         self.btn_set_out.setObjectName("TrimBtn")
         self.btn_set_out.clicked.connect(self.set_out_point)
 
@@ -282,23 +283,23 @@ class MainWindow(QMainWindow):
         layout.addWidget(control_panel)
 
         # 3. 範圍資訊
-        range_group = QGroupBox("輸出與循環範圍")
+        range_group = QGroupBox(ui_text('輸出與循環範圍'))
         r_layout = QHBoxLayout(range_group)
-        self.range_info = QLabel("尚未選擇範圍 (預設全片)")
+        self.range_info = QLabel(ui_text('尚未選擇範圍 (預設全片)'))
         self.range_info.setStyleSheet("color: #4CAF50; font-weight: bold;")
         r_layout.addWidget(self.range_info)
         layout.addWidget(range_group)
 
         # 4. 輸出選項
-        self.boomerang_check = QCheckBox("啟用 Boomerang 效果 (正向+倒轉)")
+        self.boomerang_check = QCheckBox(ui_text('啟用 Boomerang 效果 (正向+倒轉)'))
         layout.addWidget(self.boomerang_check)
 
         main_btn_layout = QHBoxLayout()
-        self.select_btn = QPushButton("開啟檔案")
+        self.select_btn = QPushButton(ui_text('開啟檔案'))
         self.select_btn.clicked.connect(self.select_file)
         main_btn_layout.addWidget(self.select_btn)
         
-        self.start_btn = QPushButton("開始輸出")
+        self.start_btn = QPushButton(ui_text('開始輸出'))
         self.start_btn.setObjectName("ActionBtn")
         self.start_btn.clicked.connect(self.start_processing)
         self.start_btn.setEnabled(False)
@@ -308,7 +309,7 @@ class MainWindow(QMainWindow):
         # 狀態
         self.progress_bar = QProgressBar()
         layout.addWidget(self.progress_bar)
-        self.status_label = QLabel("準備就緒")
+        self.status_label = QLabel(ui_text('準備就緒'))
         self.status_label.setAlignment(Qt.AlignCenter)
         layout.addWidget(self.status_label)
 
@@ -321,7 +322,7 @@ class MainWindow(QMainWindow):
     
     def select_file(self):
         # [修正] 分開寫以確保安全
-        file_dialog = QFileDialog.getOpenFileName(self, "選擇影片", "", "Video (*.mp4 *.mov *.avi *.mkv)")
+        file_dialog = QFileDialog.getOpenFileName(self, ui_text('選擇影片'), "", "Video (*.mp4 *.mov *.avi *.mkv)")
         if file_dialog and file_dialog[0]:
             self.load_video(file_dialog[0])
 
@@ -331,7 +332,7 @@ class MainWindow(QMainWindow):
 
         self.cap = cv2.VideoCapture(path)
         if not self.cap.isOpened():
-            self.status_label.setText("無法開啟影片")
+            self.status_label.setText(ui_text('無法開啟影片'))
             return
 
         self.current_file_path = path
@@ -353,7 +354,7 @@ class MainWindow(QMainWindow):
         self.update_range_label()
         
         self.seek_video(0)
-        self.status_label.setText(f"已載入: {os.path.basename(path)}")
+        self.status_label.setText(ui_text('已載入: {}').format(f'{os.path.basename(path)}'))
 
     def toggle_playback(self):
         if not self.cap: return
@@ -407,7 +408,7 @@ class MainWindow(QMainWindow):
             seconds = frame_idx / self.fps
             time_str = f"{int(seconds//3600):02}:{int((seconds%3600)//60):02}:{seconds%60:05.2f}"
             self.time_label.setText(time_str)
-            self.frame_label.setText(f"Frame: {frame_idx} / {self.total_frames}")
+            self.frame_label.setText(tr('幀','Frame','フレーム') + f": {frame_idx} / {self.total_frames}")
 
     def step_frame(self, step):
         if not self.cap: return
@@ -426,7 +427,7 @@ class MainWindow(QMainWindow):
     def set_out_point(self):
         if not self.cap: return
         if self.current_frame_idx <= self.start_frame:
-            QMessageBox.warning(self, "錯誤", "終點必須大於起點")
+            QMessageBox.warning(self, ui_text('錯誤'), ui_text('終點必須大於起點'))
             return
         self.end_frame = self.current_frame_idx
         self.update_range_label()
@@ -435,7 +436,7 @@ class MainWindow(QMainWindow):
         duration_frames = self.end_frame - self.start_frame
         duration_sec = duration_frames / self.fps
         self.range_info.setText(
-            f"循環/輸出區間: {self.start_frame}f -> {self.end_frame}f (長度: {duration_sec:.2f}s)"
+            ui_text('循環/輸出區間: {}f -> {}f (長度: {}s)').format(f'{self.start_frame}', f'{self.end_frame}', f'{duration_sec:.2f}')
         )
 
     def start_processing(self):
@@ -474,14 +475,14 @@ class MainWindow(QMainWindow):
     def on_finished(self, output_path):
         self.lock_ui(False)
         self.progress_bar.setValue(100)
-        QMessageBox.information(self, "完成", f"影片處理成功！\n儲存於：{output_path}")
-        self.status_label.setText("處理完成")
+        QMessageBox.information(self, ui_text('完成'), ui_text('影片處理成功！\n儲存於：{}').format(f'{output_path}'))
+        self.status_label.setText(ui_text('處理完成'))
 
     @Slot(str)
     def on_error(self, err):
         self.lock_ui(False)
-        QMessageBox.critical(self, "錯誤", err)
-        self.status_label.setText("發生錯誤")
+        QMessageBox.critical(self, ui_text('錯誤'), err)
+        self.status_label.setText(ui_text('發生錯誤'))
     
     def resizeEvent(self, event):
         if self.cap: self.seek_video(self.current_frame_idx)
