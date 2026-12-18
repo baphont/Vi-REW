@@ -1,6 +1,6 @@
 [繁體中文（台灣）](README.md) · **English (US)** · [日本語](README.ja-JP.md)
 
-# Vi-REW｜JC.WORK
+# Vi-REW｜JC.WAAKU
 
 Reverse a video or play it forward and backward.
 

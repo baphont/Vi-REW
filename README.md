@@ -1,6 +1,6 @@
 **繁體中文（台灣）** · [English (US)](README.en-US.md) · [日本語](README.ja-JP.md)
 
-# Vi-REW｜JC.WORK
+# Vi-REW｜JC.WAAKU
 
 影片倒轉與正反串接
 

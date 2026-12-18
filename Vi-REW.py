@@ -191,7 +191,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         from PySide6.QtGui import QIcon as BrandIcon
         self.setWindowIcon(BrandIcon(str(Path(__file__).resolve().parent / "docs" / "jc-display.png")))
-        self.setWindowTitle("Vi-REW｜JC.WORK")
+        self.setWindowTitle("Vi-REW｜JC.WAAKU")
         self.setGeometry(100, 100, 600, 480)
         self.setAcceptDrops(True)
         self.thread = None

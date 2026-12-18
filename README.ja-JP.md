@@ -1,6 +1,6 @@
 [繁體中文（台灣）](README.md) · [English (US)](README.en-US.md) · **日本語**
 
-# Vi-REW｜JC.WORK
+# Vi-REW｜JC.WAAKU
 
 動画の逆再生と往復再生
 
