@@ -37,6 +37,10 @@ Vi-REW 能把影片倒放，也能把正放和倒放接成一支 MP4。Vi-REW Pr
 
 Windows x64 的單檔 EXE 可直接開啟，免裝 Python。首次啟動或更新後第一次開啟時，程式會把元件解壓到 `%LOCALAPPDATA%\JC.WORK\Runtime`，需要稍等。之後會沿用已解壓的元件。 首次解壓影音元件可能需要十多秒。
 
+## 介面字型
+
+內建 [WAAKU Fold 方折體](fonts/README.md) SemiBold 600，免安裝，啟動時不需連網下載字型。字型採 [SIL OFL 1.1](fonts/OFL.txt) 授權，散布時請保留版權與授權文件。
+
 ## 下載與執行原始碼
 
 [下載原始碼 ZIP](https://github.com/baphont/Vi-REW/archive/refs/heads/main.zip)

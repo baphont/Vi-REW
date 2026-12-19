@@ -203,7 +203,7 @@ class MainWindow(QMainWindow):
 
     def setup_ui(self):
         self.setStyleSheet(f"""
-            QMainWindow, QWidget {{ background-color: #1E1E1E; color: #CCCCCC; font-family: "Segoe UI", sans-serif; }}
+            QMainWindow, QWidget {{ background-color: #1E1E1E; color: #CCCCCC;  }}
             QFrame {{ border: none; }}
             QPushButton {{ background-color: #3C3C3C; border: 1px solid #505050; padding: 8px 16px; border-radius: 4px; color: #FFFFFF; font-size: 14px; }}
             QPushButton:hover {{ background-color: #505050; }}
@@ -319,6 +319,8 @@ class MainWindow(QMainWindow):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+    from jc_font import install_font
+    install_font(app)
     app.setStyle("Fusion") 
     window = MainWindow()
     window.show()

@@ -188,7 +188,7 @@ class MainWindow(QMainWindow):
 
     def setup_ui(self):
         self.setStyleSheet(f"""
-            QMainWindow, QWidget {{ background-color: #1E1E1E; color: #CCCCCC; font-family: "Segoe UI", sans-serif; }}
+            QMainWindow, QWidget {{ background-color: #1E1E1E; color: #CCCCCC;  }}
             QGroupBox {{ border: 1px solid #3E3E42; border-radius: 6px; margin-top: 12px; font-weight: bold; padding-top: 10px; }}
             QGroupBox::title {{ subcontrol-origin: margin; subcontrol-position: top left; padding: 0 5px; color: #4CAF50; }}
             QPushButton {{ background-color: #3C3C3C; border: 1px solid #505050; padding: 6px; border-radius: 4px; color: white; }}
@@ -202,7 +202,7 @@ class MainWindow(QMainWindow):
             QPushButton#PlayBtn:hover {{ background-color: #EA4C19; }}
             QSlider::groove:horizontal {{ border: 1px solid #3E3E42; height: 8px; background: #252526; margin: 2px 0; border-radius: 4px; }}
             QSlider::handle:horizontal {{ background: #4CAF50; border: 1px solid #4CAF50; width: 18px; height: 18px; margin: -7px 0; border-radius: 9px; }}
-            QLabel#TimeCode {{ font-family: "Consolas", monospace; font-size: 14px; font-weight: bold; color: #FFF; }}
+            QLabel#TimeCode {{  font-size: 14px; font-weight: bold; color: #FFF; }}
             QProgressBar {{ border: 1px solid #3E3E42; border-radius: 4px; text-align: center; color: white; }}
             QProgressBar::chunk {{ background-color: #4CAF50; }}
             QLabel a {{ color: #4CAF50; text-decoration: none; }}
@@ -492,6 +492,8 @@ if __name__ == "__main__":
     import multiprocessing
     multiprocessing.freeze_support() # 防止 PyInstaller 多工錯誤
     app = QApplication(sys.argv)
+    from jc_font import install_font
+    install_font(app)
     app.setStyle("Fusion")
     w = MainWindow()
     w.show()
