@@ -1,10 +1,14 @@
+# Vi-REW／Vi-REW Pro｜影片倒轉與合併
+
+Vi-REW 可以倒轉整支影片，也能把倒放片段接在原片後面，讓畫面回到起點，做成首尾連續的動態背景。Vi-REW Pro 可以逐幀設定起點和終點，只倒轉或合併選定的片段。
+
 **繁體中文（台灣）** · [English (US)](README.en-US.md) · [日本語](README.ja-JP.md)
 
-# Vi-REW｜JC.WAAKU
-
-Vi-REW 能把影片倒放，也能把正放和倒放接成一支 MP4。Vi-REW Pro 可以只處理選定的片段。
-
 ![Vi-REW 影片倒轉與正反串接](docs/vi-banner.svg)
+
+## Windows x64 下載
+
+v1.2.3　·　[Vi-REW.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.3/Vi-REW.exe)　·　[Vi-REW.Pro.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.3/Vi-REW.Pro.exe)
 
 ## 選擇倒放範圍
 

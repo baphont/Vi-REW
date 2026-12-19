@@ -1,10 +1,14 @@
+# Vi-REW／Vi-REW Pro｜動画の逆再生と結合
+
+Vi-REW は動画全体を逆再生したり、元の動画の後ろに逆再生した映像をつないだりできます。映像が最初の位置に戻るので、繰り返し再生できる背景動画を作れます。Vi-REW Pro では開始位置と終了位置をフレーム単位で指定し、選んだ区間だけを逆再生・結合できます。
+
 [繁體中文（台灣）](README.md) · [English (US)](README.en-US.md) · **日本語**
 
-# Vi-REW｜JC.WAAKU
-
-Vi-REW は逆再生の動画や、順再生と逆再生をつないだ動画を MP4 形式で保存します。Vi-REW Pro では指定した区間だけを処理できます。
-
 ![Vi-REW](docs/vi-banner.svg)
+
+## Windows x64 版のダウンロード
+
+v1.2.3　·　[Vi-REW.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.3/Vi-REW.exe)　·　[Vi-REW.Pro.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.3/Vi-REW.Pro.exe)
 
 ## 逆再生する範囲を選ぶ
 

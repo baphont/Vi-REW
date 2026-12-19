@@ -1,10 +1,14 @@
+# Vi-REW and Vi-REW Pro | Reverse and join videos
+
+Vi-REW reverses a full video and can append the reversed clip to the original. The motion returns to its starting point so the video can loop as an animated background. Vi-REW Pro lets you set the start and end frame by frame and apply either effect to just that section.
+
 [繁體中文（台灣）](README.md) · **English (US)** · [日本語](README.ja-JP.md)
 
-# Vi-REW｜JC.WAAKU
-
-Vi-REW saves a video in reverse or joins forward and reverse playback in one MP4. Vi-REW Pro can apply either effect to a selected clip.
-
 ![Vi-REW](docs/vi-banner.svg)
+
+## Windows x64 downloads
+
+v1.2.3　·　[Vi-REW.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.3/Vi-REW.exe)　·　[Vi-REW.Pro.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.3/Vi-REW.Pro.exe)
 
 ## Choose the range
 
