@@ -2,7 +2,7 @@
 
 # Vi-REW｜JC.WAAKU
 
-Vi-REW reverses a video and saves it as an MP4. Choose a file and click **Reverse video**. To reverse only part of a clip, set the start and end points in Vi-REW Pro.
+Vi-REW saves a video in reverse or joins forward and reverse playback in one MP4. Vi-REW Pro can apply either effect to a selected clip.
 
 ![Vi-REW](docs/vi-banner.svg)
 

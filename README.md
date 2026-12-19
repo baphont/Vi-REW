@@ -2,7 +2,7 @@
 
 # Vi-REW｜JC.WAAKU
 
-Vi-REW 會把影片倒放，存成新的 MP4。選好檔案後，按「開始倒轉」就能輸出。只想倒放其中一段，可用 Vi-REW Pro 設定起點和終點。
+Vi-REW 能把影片倒放，也能把正放和倒放接成一支 MP4。Vi-REW Pro 可以只處理選定的片段。
 
 ![Vi-REW 影片倒轉與正反串接](docs/vi-banner.svg)
 
