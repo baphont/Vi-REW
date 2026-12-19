@@ -2,79 +2,63 @@
 
 # Vi-REW｜JC.WAAKU
 
-動画の逆再生と往復再生
-
-起動時にシステムの表示言語に合わせて、日本語、繁体字中国語（台湾）、英語（米国）のいずれかで表示します。その他の言語では英語で表示します。
+Vi-REW は動画を逆再生する MP4 ファイルを作成します。ファイルを選び、「逆再生にする」を押します。一部だけを逆再生したい場合は、Vi-REW Pro で開始位置と終了位置を指定できます。
 
 ![Vi-REW](docs/vi-banner.svg)
 
-動画を逆再生したり、元の動画の後ろに逆再生した映像をつないだりできます。
+## 逆再生する範囲を選ぶ
 
-[ソースコードをダウンロード](https://github.com/baphont/Vi-REW/archive/refs/heads/main.zip)
+- **Vi-REW**　「ファイルを選択」を押すか動画をドロップし、「逆再生にする」を押します。通常版では範囲を指定できません。0.1 秒を超える動画は、処理前に末尾の 0.05 秒を切り取ります。
+- **Vi-REW Pro**　「ファイルを開く」を押します。プレビューの左右の矢印で 1 フレームずつ移動し、「開始位置」を押します。終わりの位置まで進めて「終了位置」を押し、「書き出す」を選びます。
 
-> [!NOTE]
-> **EXE 版は初回の起動に少し時間がかかります。** 初回と更新後の最初の起動時に、必要なファイルを `%LOCALAPPDATA%\JC.WORK\Runtime` に展開します。次回からは展開済みのファイルをそのまま使うため、毎回展開する必要はありません。
-> 動画処理用のファイルを展開するため、初回の起動に 10 秒以上かかる場合があります。
->
-> Windows x64 版は EXE ファイル 1 つで起動でき、Python や FreeCAD を別途インストールする必要はありません。ソースコードから実行する場合のみ、以下の手順で Python と依存パッケージを用意してください。
+## 再生順とファイル名
 
-## ウィンドウの操作
+どちらも元の動画と同じフォルダーに MP4 を保存します。上書きを防ぐため、同名の出力ファイルは先に移動してください。
 
-上部の余白をドラッグして移動、ダブルクリックで最大化・元のサイズに戻す、右クリックでメニューを表示できます。右上の × で閉じます。配色は左下で切り替えられます。
+- 逆再生のみの場合、ファイル名の末尾は `_REW.mp4` です。
+- ブーメランを選ぶと、順再生の後に逆再生が続きます。ファイル名の末尾は `_boomerang.mp4` です。Pro 版では選択した範囲だけを使います。
 
-| ダーク（従来色） | ライト（ほうじ茶） |
+## エンコードと制限
+
+まずは 30 秒以内の短い動画をお使いください。通常版はハードウェアエンコーダーを検出します。AMD と Intel の GPU は実機での検証が済んでいません。ここで配布している Pro 版は CPU でエンコードし、プレビューに OpenCV を使います。
+
+## 画面と操作
+
+起動時に Windows の表示言語に合わせて、日本語、繁体字中国語、英語のいずれかで表示します。その他の言語では英語になります。
+
+上部の余白をドラッグすると移動、ダブルクリックすると最大化・元に戻す操作ができます。右クリックでメニューを開き、× で閉じます。左下で配色を切り替えられます。
+
+| ダーク | ライト・ほうじ茶 |
 | --- | --- |
 | ![Vi-REW dark](docs/ja-JP/preview-dark.png) | ![Vi-REW light](docs/ja-JP/preview-light.png) |
 | ![Vi-REW Pro dark](docs/ja-JP/vi-rew-pro-dark.png) | ![Vi-REW Pro light](docs/ja-JP/vi-rew-pro-light.png) |
 
-## バージョンを選ぶ
+## Windows 版の初回起動
 
-| 起動ファイル | 用途 |
-| --- | --- |
-| [Vi-REW.py](Vi-REW.py) | 動画全体を逆再生、または往復再生にします。 |
-| [Vi-REW-Pro.py](Vi-REW-Pro.py) | プレビューで開始・終了フレームを指定し、必要な範囲だけ処理します。 |
+Windows x64 版の EXE は Python をインストールせずに実行できます。初回と更新後の初回は `%LOCALAPPDATA%\JC.WORK\Runtime` に必要なファイルを展開するため、起動に少し時間がかかります。次回からは展開済みのファイルを使います。 動画処理用のファイルの展開に 10 秒以上かかることがあります。
 
-## 逆再生と Boomerang
+## ソースコードから起動する
 
-動画をドロップするか、ファイル選択ボタンで開きます。元の動画を先頭に残すかどうかを選んで書き出します。Pro では冒頭の手ぶれや末尾の静止部分を先に除けます。出力先は元の動画と同じフォルダーです。
+[ソースコードをダウンロード（ZIP）](https://github.com/baphont/Vi-REW/archive/refs/heads/main.zip)
 
-遠景から花のアップに寄る動画なら、次のようになります。
-
-| 設定 | 再生順 | 出力ファイル |
-| --- | --- | --- |
-| 逆再生のみ | 花のアップから遠景へ | `flower_REW.mp4` |
-| Boomerang | 遠景から花のアップに寄り、遠景に戻る | `flower_boomerang.mp4` |
-
-30 秒以内の短い動画を推奨します。長い動画は専用の編集ソフトの方が効率よく処理できる場合があります。
-
-## エンコードと互換性
-
-標準版はハードウェアエンコーダーを検出します。作者は AMD と Intel の GPU では動作を確認していません。異常終了した場合は GPU の型番とエラーメッセージをお知らせください。Pro は CPU でエンコードし、プレビューには OpenCV を使います。
-
-## Python で起動する
-
-元のプロジェクトの推奨環境は Python 3.8 以上です。仮想環境に依存パッケージをインストールします。どちらの版も MoviePy 1.x の `moviepy.editor` を使用します。
-
-```bash
-python -m pip install -r requirements.txt "moviepy==1.0.3"
-```
-
-標準版は `python Vi-REW.py`、Pro は `python Vi-REW-Pro.py` で起動します。
-
-個別にインストールする場合は、以下のコマンドを順番に実行します。
-
-```bash
-python -m pip install "PySide6>=6.5.0" "moviepy==1.0.3" "imageio-ffmpeg>=0.4.7"
-python -m pip install "proglog>=0.1.10" "opencv-python>=4.7.0" "numpy>=1.21.0"
-```
-
-FFmpeg でエラーが出る場合は、選択したエンコーダーを現在の環境で利用できるか確認してください。
-
-[Tori Kira · その他のツール](https://link.jc-factory.net/)
-
-Windows x64 で EXE を作成するには、上記の依存パッケージをインストールしてから実行します。
+ZIP にはソースコードが入っています。展開したフォルダーで PowerShell を開き、Python 3.11 で必要なパッケージをインストールします。
 
 ```powershell
-python -m pip install "pyinstaller>=6,<7" Pillow
-python build.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt "moviepy==1.0.3"
 ```
+
+Vi-REW · `.\.venv\Scripts\python.exe Vi-REW.py`
+
+Vi-REW Pro · `.\.venv\Scripts\python.exe Vi-REW-Pro.py`
+
+どちらも MoviePy 1.x を使います。FFmpeg エラーが出た場合は、選択したエンコーダーに対応しているか確認してください。
+
+## Windows x64 版のビルド
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install "pyinstaller>=6,<7" Pillow
+.\.venv\Scripts\python.exe build.py
+```
+
+[Tori Kira · JC.WAAKU](https://link.jc-factory.net/)

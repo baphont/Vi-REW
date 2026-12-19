@@ -2,77 +2,63 @@
 
 # Vi-REW｜JC.WAAKU
 
-Reverse a video or play it forward and backward.
-
-The app follows your system display language. It supports Traditional Chinese (Taiwan), US English, and Japanese. Other languages default to English.
+Vi-REW reverses a video and saves it as an MP4. Choose a file and click **Reverse video**. To reverse only part of a clip, set the start and end points in Vi-REW Pro.
 
 ![Vi-REW](docs/vi-banner.svg)
 
-[Download the source code](https://github.com/baphont/Vi-REW/archive/refs/heads/main.zip)
+## Choose the range
 
-> [!NOTE]
-> **The EXE takes longer to start the first time.** On first launch and after each update, the app extracts the required components to `%LOCALAPPDATA%\JC.WORK\Runtime`. Later launches reuse those local files without extracting them again.
-> The first launch can take over ten seconds while the video components are extracted.
->
-> The single-file Windows x64 EXE runs without a separate installation of Python or FreeCAD. Only follow the Python and dependency setup instructions below if you run from source.
+- **Vi-REW** · Click **Choose file** or drop a video into the window, then click **Reverse video**. The standard version has no range controls. For videos longer than 0.1 seconds, it trims the final 0.05 seconds before processing.
+- **Vi-REW Pro** · Click **Open file**. Use the arrow buttons to step through the preview. Click **Set start**, advance to the end of the segment, click **Set end**, then **Export**.
 
-## Window controls
+## Playback and filenames
 
-Drag the empty space at the top to move the window. Double-click there to maximize or restore it, or right-click for the window menu. Use × to close the app and the buttons at the bottom left to change themes.
+Both versions save the MP4 next to the source video. Move any previous output with the same name before exporting again to avoid overwriting it.
 
-| Dark · Original | Light · Hojicha |
+- Reverse playback alone produces a filename ending in `_REW.mp4`.
+- Select **Boomerang** to play forward and then backward. The filename ends in `_boomerang.mp4`. Pro uses the selected range for both directions.
+
+## Encoding and limits
+
+Start with a clip of 30 seconds or less. The standard version detects hardware encoders. AMD and Intel GPUs have not been tested on physical hardware. The Pro version in this repository encodes on the CPU and uses OpenCV for previews.
+
+## Window controls and previews
+
+At startup, the app uses your Windows display language. It supports Traditional Chinese, English and Japanese. Other languages default to English.
+
+Drag the top bar to move the window, double-click to maximize or restore it, or right-click for the window menu. Click × to close. Switch themes at the bottom left.
+
+| Dark | Light · Hojicha |
 | --- | --- |
 | ![Vi-REW dark](docs/en-US/preview-dark.png) | ![Vi-REW light](docs/en-US/preview-light.png) |
 | ![Vi-REW Pro dark](docs/en-US/vi-rew-pro-dark.png) | ![Vi-REW Pro light](docs/en-US/vi-rew-pro-light.png) |
 
-## Choose a version
+## First launch on Windows
 
-| Script | Use it for |
-| --- | --- |
-| [Vi-REW.py](Vi-REW.py) | Reverse an entire clip, with or without the original at the beginning. |
-| [Vi-REW-Pro.py](Vi-REW-Pro.py) | Preview the clip and mark start and end frames to process only a section. |
-
-## Reverse or Boomerang
-
-Drop a clip into the window or select a file. Choose whether to include the original, then export. In Pro, trim camera shake at the beginning or a pause at the end before you export. The result is saved next to the source.
-
-If the camera moves from a wide shot to a close-up of a flower, the two options produce these results.
-
-| Mode | Playback | Output |
-| --- | --- | --- |
-| Reverse only | Close-up to wide shot | `flower_REW.mp4` |
-| Boomerang | Wide shot to close-up and back | `flower_boomerang.mp4` |
-
-Start with clips under 30 seconds. A dedicated editor may be more efficient for longer videos.
-
-## Encoding
-
-The standard edition detects hardware encoders. The author has not tested AMD or Intel GPUs. When reporting a crash, include the GPU model and error message. Pro encodes on the CPU and uses OpenCV for previews.
+Open the Windows x64 EXE directly. It includes Python. The first launch after each download or update can take a moment while the app unpacks its files to `%LOCALAPPDATA%\JC.WORK\Runtime`. Later launches reuse those files. Unpacking the video components can take more than ten seconds.
 
 ## Run from source
 
-The original project recommends Python 3.8 or later. Use a virtual environment. Both versions use the `moviepy.editor` API from MoviePy 1.x.
+[Download source ZIP](https://github.com/baphont/Vi-REW/archive/refs/heads/main.zip)
 
-```bash
-python -m pip install -r requirements.txt "moviepy==1.0.3"
-```
-
-Run `python Vi-REW.py` or `python Vi-REW-Pro.py`.
-
-To install dependencies manually, run both commands in order.
-
-```bash
-python -m pip install "PySide6>=6.5.0" "moviepy==1.0.3" "imageio-ffmpeg>=0.4.7"
-python -m pip install "proglog>=0.1.10" "opencv-python>=4.7.0" "numpy>=1.21.0"
-```
-
-If FFmpeg reports an error, check whether the current environment provides the selected encoder.
-
-[Tori Kira · More tools](https://link.jc-factory.net/)
-
-To build a Windows x64 EXE, install the dependencies above and run
+The ZIP contains source files. Extract it, open PowerShell in the project folder and use Python 3.11 to install the dependencies.
 
 ```powershell
-python -m pip install "pyinstaller>=6,<7" Pillow
-python build.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt "moviepy==1.0.3"
 ```
+
+Vi-REW · `.\.venv\Scripts\python.exe Vi-REW.py`
+
+Vi-REW Pro · `.\.venv\Scripts\python.exe Vi-REW-Pro.py`
+
+Both versions use MoviePy 1.x. If FFmpeg reports an error, check that your build supports the selected encoder.
+
+## Build the Windows x64 EXE
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install "pyinstaller>=6,<7" Pillow
+.\.venv\Scripts\python.exe build.py
+```
+
+[Tori Kira · JC.WAAKU](https://link.jc-factory.net/)
