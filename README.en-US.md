@@ -8,7 +8,7 @@ Vi-REW reverses a full video and can append the reversed clip to the original. T
 
 ## Windows x64 downloads
 
-v1.2.3　·　[Vi-REW.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.3/Vi-REW.exe)　·　[Vi-REW.Pro.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.3/Vi-REW.Pro.exe)
+v1.2.4　·　[Vi-REW.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.4/Vi-REW.exe)　·　[Vi-REW.Pro.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.4/Vi-REW.Pro.exe)
 
 ## Choose the range
 

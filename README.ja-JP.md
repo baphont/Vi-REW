@@ -8,7 +8,7 @@ Vi-REW は動画全体を逆再生したり、元の動画の後ろに逆再生�
 
 ## Windows x64 版のダウンロード
 
-v1.2.3　·　[Vi-REW.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.3/Vi-REW.exe)　·　[Vi-REW.Pro.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.3/Vi-REW.Pro.exe)
+v1.2.4　·　[Vi-REW.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.4/Vi-REW.exe)　·　[Vi-REW.Pro.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.4/Vi-REW.Pro.exe)
 
 ## 逆再生する範囲を選ぶ
 

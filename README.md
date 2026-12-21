@@ -8,7 +8,7 @@ Vi-REW 可以倒轉整支影片，也能把倒放片段接在原片後面，讓�
 
 ## Windows x64 下載
 
-v1.2.3　·　[Vi-REW.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.3/Vi-REW.exe)　·　[Vi-REW.Pro.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.3/Vi-REW.Pro.exe)
+v1.2.4　·　[Vi-REW.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.4/Vi-REW.exe)　·　[Vi-REW.Pro.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.4/Vi-REW.Pro.exe)
 
 ## 選擇倒放範圍
 
