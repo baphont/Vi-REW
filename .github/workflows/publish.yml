@@ -1,0 +1,57 @@
+name: Publish verified Windows release v1.2.4
+on:
+  push:
+    branches: [publish-v1.2.4-fold]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'baphont/Vi-REW' && github.actor == 'baphont'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the release SHA-256 and upload the verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: baphont/Vi-REW
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release download v1.2.3 --pattern Vi-REW.exe
+          echo 'e80af1d5b4afb8f6807b13482fadf2e01384dbcfb4cb9004eec8b3800eeb91fc  Vi-REW.exe' | sha256sum --check -
+          gh api repos/baphont/Vi-REW/git/blobs/ef12dbcd6dae6e4770241d2e3febba4cf43a7ebf --jq .content | base64 -d > Vi-REW.exe.delta.gz
+          echo '6d0b8c93635d5f885a33bc53ab613db1e83ae7e921187c17f350e503255f5afd  Vi-REW.exe.delta.gz' | sha256sum --check -
+          gzip -dc Vi-REW.exe.delta.gz | git apply --no-index --binary -p2
+          echo 'e4e13915e9c116c7dc054e0285b95b096f2213883e010b5aef9b37ef6c42e766  Vi-REW.exe' | sha256sum --check -
+          gh release download v1.2.3 --pattern Vi-REW.Pro.exe
+          echo '7645fefc32cc5d18a554ff302d5da46bfb3bfe9078ec2cd53b7a0b94f71b9750  Vi-REW.Pro.exe' | sha256sum --check -
+          gh api repos/baphont/Vi-REW/git/blobs/2901bd6d67789c6ffd18e0414a819392d3968a36 --jq .content | base64 -d > Vi-REW.Pro.exe.delta.gz
+          echo 'd68640a468401ea6028154d13a59182920526628db865cba4232b76ef2a2b117  Vi-REW.Pro.exe.delta.gz' | sha256sum --check -
+          gzip -dc Vi-REW.Pro.exe.delta.gz | git apply --no-index --binary -p2
+          echo 'b3ecdc2790ebcad3df4587a09190e290379c5f82b13dfea46fda8cccf22d7b12  Vi-REW.Pro.exe' | sha256sum --check -
+          cat > notes.md <<'ENDNOTES'
+          Vi-REW 可以倒轉整支影片，也能把倒放片段接在原片後面，讓畫面回到起點，做成首尾連續的動態背景。Vi-REW Pro 可以逐幀設定起點和終點，只倒轉或合併選定的片段。
+          
+          ### 標準版，處理整支影片
+          
+          適合直接倒放短片。影片超過 0.1 秒時，標準版會先略過最後 0.05 秒。
+          
+          **[下載 Vi-REW.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.4/Vi-REW.exe)**
+          
+          ### Pro 版，只處理其中一段
+          
+          可先預覽影片，逐幀找出動作開始和結束的位置，保留想要的片段。
+          
+          **[下載 Vi-REW.Pro.exe](https://github.com/baphont/Vi-REW/releases/download/v1.2.4/Vi-REW.Pro.exe)**
+          
+          ---
+          
+          適用於 Windows 64 位元，下載後直接開啟，免安裝。首次啟動或更新後第一次開啟時，需要稍等程式解壓。
+          
+          [使用說明與畫面預覽](https://github.com/baphont/Vi-REW/blob/v1.2.4/README.md) · [原始碼](https://github.com/baphont/Vi-REW/archive/refs/tags/v1.2.4.zip)
+          
+          本版更新內建的 [WAAKU Fold 0.225](https://github.com/baphont/WAAKU-Fold/releases/tag/v0.225) 字型，調整 S、5 和全形 Ｓ、５ 的筆畫，字寬和軟體功能不變。
+          
+          執行檔尚未簽署，可在下方 Assets 核對 SHA-256。
+          ENDNOTES
+          gh release create v1.2.4 Vi-REW.exe Vi-REW.Pro.exe --target 712f9351a1a803a0309c0a22b26f4a8d38ce8628 --title 'Vi-REW 1.2.4｜影片倒轉與合併' --notes-file notes.md
